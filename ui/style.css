@@ -1,0 +1,277 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+  font:
+    14px/1.5 Inter,
+    "Segoe UI",
+    sans-serif;
+  color: #19253c;
+  background: #f6f8fc;
+  font-variant-numeric: tabular-nums;
+}
+.shell {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 100vh;
+}
+aside {
+  padding: 30px 18px;
+  background: #11192d;
+  color: white;
+}
+aside select {
+  margin: 30px 0;
+  background: #202c46;
+  border-color: #35415b;
+  width: 100%;
+}
+nav {
+  margin-bottom: 40px;
+}
+nav a,
+aside .quiet {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px;
+  border-radius: 9px;
+  color: #bfcae1;
+  margin-bottom: 4px;
+  font-weight: 500;
+  background: transparent;
+}
+nav a:hover,
+nav a.active,
+aside .quiet:hover {
+  background: #302e5a;
+  color: #f4f2ff;
+}
+nav .active svg {
+  color: #ada2ff;
+}
+main {
+  padding: 32px clamp(16px, 3vw, 54px);
+  min-width: 0;
+  width: 100%;
+  max-width: 1650px;
+  margin: auto;
+  margin-top: 0;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+h1 {
+  font-size: 28px;
+  letter-spacing: -1px;
+  font-weight: 700;
+}
+h2 {
+  font-size: 17px;
+  letter-spacing: -0.3px;
+  font-weight: 650;
+  margin-bottom: 15px;
+  overflow-wrap: anywhere;
+}
+header p {
+  margin: 0;
+}
+article,
+.card {
+  background: white;
+  border: 1px solid #e4e8f1;
+  padding: 22px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 4px #21305204;
+  min-width: 0;
+}
+.tiles,
+.charts {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+}
+.tiles article {
+  color: #62718a;
+  font-size: 13px;
+}
+.tiles b {
+  display: block;
+  color: #1e2940;
+  font-size: 24px;
+  letter-spacing: -0.7px;
+  margin-top: 7px;
+}
+.charts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.recharts-cartesian-axis {
+  font-size: 11px;
+}
+p {
+  color: #63718a;
+  margin: 10px 0 15px;
+}
+small {
+  background: #eae9ff;
+  color: #5644c3;
+  padding: 4px 9px;
+  font-weight: 600;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+.bad,
+[role="alert"] {
+  color: #ba254b;
+  background: #fff0f3;
+}
+label {
+  display: block;
+  font-weight: 550;
+  color: #485873;
+  margin: 12px 0;
+}
+input,
+select {
+  display: block;
+  background: white;
+  border: 1px solid #dbe0ed;
+  border-radius: 8px;
+  padding: 9px 11px;
+  margin-top: 6px;
+  max-width: 100%;
+}
+input {
+  width: 100%;
+  max-width: 380px;
+}
+button {
+  background: #5b49df;
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 10px 16px;
+}
+button:disabled {
+  opacity: 0.45;
+}
+button:hover {
+  filter: brightness(0.95);
+}
+.quiet {
+  background: #f1f1fb;
+  color: #5544c5;
+  margin: 5px;
+}
+a {
+  color: #5544d2;
+  font-weight: 600;
+}
+.tablewrap {
+  overflow: auto;
+  margin: 10px 0;
+}
+table {
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+}
+td,
+th {
+  padding: 13px;
+  border-bottom: 1px solid #edf0f6;
+}
+th {
+  color: #66758d;
+  background: #f8f9fc;
+  font-size: 12px;
+}
+details {
+  border-top: 1px solid #edf0f6;
+  padding: 16px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  background: #f6f8fc;
+}
+.water {
+  width: 100%;
+  background: white;
+  color: #34415b;
+  display: grid;
+  grid-template-columns: 26% 1fr 100px;
+  text-align: left;
+  gap: 16px;
+  overflow: auto;
+}
+.track {
+  background: #f0f2fa;
+  position: relative;
+  border-radius: 4px;
+}
+.track i {
+  position: absolute;
+  top: 15%;
+  height: 70%;
+  border-radius: 4px;
+  min-width: 1px;
+}
+.gate {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 15px;
+}
+.card {
+  width: min(420px, 100%);
+  padding: 32px;
+}
+.card strong {
+  margin-bottom: 36px;
+}
+.react-flow button {
+  color: #334;
+}
+@media (max-width: 1000px) {
+  .tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .charts {
+    display: block;
+  }
+  .shell {
+    display: block;
+  }
+  aside {
+    padding: 14px;
+  }
+  nav {
+    display: flex;
+    overflow: auto;
+    margin-bottom: 0;
+  }
+  aside select {
+    margin: 10px 0;
+  }
+  aside > button.quiet {
+    display: inline-flex;
+    margin: 0;
+  }
+  article {
+    padding: 14px;
+  }
+  .tiles b {
+    font-size: 20px;
+  }
+}

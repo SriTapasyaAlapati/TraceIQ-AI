@@ -1,0 +1,85 @@
+x-node: &node
+  build: {context: ., target: base}
+  environment: &network
+    BIND: 0.0.0.0
+    INTERNAL: ${INTERNAL:?generate .env}
+    MONGO: mongodb://mongo:27017/traceiq
+    COLLECTOR: http://api:4000
+    GATEWAY: http://gateway:4001
+    ORDER: http://order:4002
+    PAYMENT: http://payment:4003
+    ML: http://ml:8000
+  restart: unless-stopped
+services:
+  mongo:
+    image: mongo:8.0
+    volumes: ["db:/data/db"]
+    healthcheck:
+      test: ["CMD","mongosh","--quiet","--eval","db.adminCommand('ping').ok"]
+      interval: 10s
+      retries: 12
+  ml:
+    build: {context: ., dockerfile: ml/Dockerfile}
+    environment:
+      INTERNAL: ${INTERNAL}
+      MIN_WINDOWS: ${MIN_WINDOWS:-20}
+    volumes: ["forest:/app/models"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      retries: 12
+  api:
+    <<: *node
+    command: ["node","server/index.js"]
+    environment:
+      <<: *network
+      JWT_SECRET: ${JWT_SECRET:?generate .env}
+      WEIGHTS: ${WEIGHTS:-0.5,0.3,0.2}
+      MIN_WINDOWS: ${MIN_WINDOWS:-20}
+    depends_on:
+      mongo: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4000/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      retries: 12
+  gateway:
+    <<: *node
+    command: ["node","demo.js","gateway"]
+    depends_on:
+      mongo: {condition: service_healthy}
+      order: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4001/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      retries: 12
+  order:
+    <<: *node
+    command: ["node","demo.js","order"]
+    depends_on:
+      mongo: {condition: service_healthy}
+      payment: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4002/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      retries: 12
+  payment:
+    <<: *node
+    command: ["node","demo.js","payment"]
+    depends_on:
+      mongo: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4003/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      retries: 12
+  web:
+    build: {context: ., target: web}
+    depends_on:
+      api: {condition: service_healthy}
+      gateway: {condition: service_healthy}
+    ports: ["127.0.0.1:5173:80"]
+    healthcheck:
+      test: ["CMD","wget","-qO-","http://127.0.0.1/"]
+      interval: 10s
+volumes:
+  db:
+  forest:

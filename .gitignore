@@ -1,0 +1,12 @@
+node_modules/
+.env
+.venv/
+dist/
+models/
+__pycache__/
+.pytest_cache/
+*.log
+*.local*
+*.joblib
+Interview-Private/
+.vscode/
